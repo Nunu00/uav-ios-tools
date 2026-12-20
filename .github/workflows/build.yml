@@ -19,7 +19,7 @@ jobs:
         run: |
           mkdir -p build/RedFlyMods.framework
           xcrun --sdk iphoneos clang -dynamiclib -arch arm64 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) \
-            -framework Foundation -framework UIKit -framework ImageIO -framework MobileCoreServices \
+            -framework Foundation -framework UIKit -framework ImageIO -framework CoreGraphics -framework MobileCoreServices \
             -install_name @rpath/RedFlyMods.framework/RedFlyMods \
             RedFlyMods/RedFlyMods.m -o build/RedFlyMods.framework/RedFlyMods
           cp RedFlyMods/*.webp build/RedFlyMods.framework/
