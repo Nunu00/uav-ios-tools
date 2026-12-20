@@ -26,7 +26,12 @@ jobs:
               try: subprocess.run(['xcrun','simctl','bootstatus',udid,'-b'], capture_output=True, timeout=300)
               except subprocess.TimeoutExpired: pass
               env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0', UBSAN_OPTIONS='print_stacktrace=1')
-              sys.exit(subprocess.run(['xcrun','simctl','spawn',udid,os.path.abspath('./build/run_tests_sim')], timeout=30, env=env).returncode)
+              with open('build/sim.log','wb') as lf:
+                  try:
+                      rc = subprocess.run(['xcrun','simctl','spawn',udid,os.path.abspath('./build/run_tests_sim')], timeout=60, env=env, stdout=lf, stderr=lf).returncode
+                  except subprocess.TimeoutExpired:
+                      print(open('build/sim.log').read()); sys.exit(124)
+              print(open('build/sim.log').read()); sys.exit(rc)
           finally:
               subprocess.run(['xcrun','simctl','shutdown',udid], capture_output=True)
           "

@@ -56,7 +56,9 @@ static void check(BOOL cond, const char *msg) {
 
 int main(int argc, const char *argv[]) {
     (void)argc; (void)argv;
+    fprintf(stderr, "[test] START\n"); fflush(stderr);
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
+    fprintf(stderr, "[test] pool OK\n"); fflush(stderr);
     gWrites = [NSMutableArray array];
     const char *envFail = getenv("RF_TEST_FAIL_READS");
     if (envFail) gFailReads = atoi(envFail);
