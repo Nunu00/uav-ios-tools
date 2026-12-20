@@ -21,7 +21,9 @@ NS_ASSUME_NONNULL_BEGIN
 @interface RFLed : NSObject
 + (int)nTarget:(BOOL)on;
 + (NSData *)nPacketHash:(uint32_t)hash value:(int)value; // value -1=read, 0/1=write
-+ (BOOL)writeLEDs:(BOOL)on; // SDK path: UAVKeyManager.x(UAVKey.i(info(...LEDsSettings)), obj)
++ (id)ledKey; // CONFERMATO: [UAVFlightControllerKey keyWithKey:@"LEDsSettings"] (productID=0, componentIndex=0)
++ (id)readLEDs; // CONFERMATO: [UAVKeyManager getValueSyncForKey:] -> UAVLEDsSettings
++ (BOOL)writeLEDs:(BOOL)on; // CONFERMATO: [UAVKeyManager setValue:forKey:callback:] (preserva StatusIndicatorOn/NavigationEnabled)
 @end
 
 NS_ASSUME_NONNULL_END

@@ -57,23 +57,38 @@ static NSString *const kStockKey = @"stock_wallpapers";
     return d;
 }
 
-// SDK path (fallback Android hash==0): UAVKeyManager.x(UAVKey.i(info("UAVFlightControllerKey","LEDsSettings")), obj, cb)
-// info(): scansione campi statici della classe uav.sdk.keyvalue.key.<Class> con e()=="LEDsSettings" (Android).
-// iOS: classi ObjC UAVKey / UAVKeyInfo / UAVKeyManager + C++ uav::sdk::SetConfigValueHandler<LEDsSettings> (Fase 2).
-// NON DETERMINATO: nome esatto della classe ObjC che espone i campi; qui si prova UAVFlightControllerKey.
-+ (BOOL)writeLEDs:(BOOL)on {
-    Class keyCls = NSClassFromString(@"UAVKey");
-    Class mgrCls = NSClassFromString(@"UAVKeyManager");
-    if (!keyCls || !mgrCls) return NO;
-    SEL infoSel = NSSelectorFromString(@"info");
-    id info = nil;
-    // Prova: [UAVFlightControllerKey LEDsSettings] se la classe esiste, altrimenti nil.
+// CONFERMATO (dump ObjC __objc_classlist, binario 1.21.18):
+// - UAVFlightControllerKey : UAVKey, +keyWithKey: (initWithKey: -> productID=0, componentIndex=0)
+// - UAVLEDsSettings : UAVBaseValue, +valueWithFrontLEDsOn:statusIndicatorOn:rearLEDsOn:navigationEnabled:
+//   ivars _frontLEDsOn/_statusIndicatorOn/_rearLEDsOn/_navigationEnabled (B)
+// - UAVKeyManager +getValueSyncForKey:, +setValue:forKey:callback: (B40@0:8@16@24@?32)
++ (id)ledKey {
     Class fc = NSClassFromString(@"UAVFlightControllerKey");
-    if (fc && [fc respondsToSelector:infoSel]) info = ((id (*)(id, SEL))objc_msgSend)(fc, infoSel);
-    if (!info) return NO; // Fase 3: completare con riflessione sui campi statici (come Android)
-    id key = ((id (*)(id, SEL, id))objc_msgSend)(keyCls, @selector(i:), info);
-    // Oggetto LEDsSettings: istanza della classe del valore di info; set FrontLEDsOn/RearLEDsOn, preserva gli altri.
-    return NO; // TODO Fase 3: costruire oggetto + UAVKeyManager.x(key, obj, callback) con attesa sincrona
+    if (!fc) return nil;
+    return ((id (*)(id, SEL, id))objc_msgSend)(fc, @selector(keyWithKey:), @"LEDsSettings");
+}
++ (id)readLEDs {
+    id key = [self ledKey];
+    if (!key) return nil;
+    return ((id (*)(id, SEL, id))objc_msgSend)(NSClassFromString(@"UAVKeyManager"), @selector(getValueSyncForKey:), key);
+}
++ (BOOL)writeLEDs:(BOOL)on {
+    id key = [self ledKey];
+    Class valCls = NSClassFromString(@"UAVLEDsSettings");
+    if (!key || !valCls) return NO;
+    id cur = [self readLEDs];
+    BOOL status = YES, nav = YES;
+    if ([cur respondsToSelector:@selector(statusIndicatorOn)]) status = ((BOOL (*)(id, SEL))objc_msgSend)(cur, @selector(statusIndicatorOn));
+    if ([cur respondsToSelector:@selector(navigationEnabled)]) nav = ((BOOL (*)(id, SEL))objc_msgSend)(cur, @selector(navigationEnabled));
+    id value = ((id (*)(id, SEL, BOOL, BOOL, BOOL, BOOL))objc_msgSend)(valCls,
+        @selector(valueWithFrontLEDsOn:statusIndicatorOn:rearLEDsOn:navigationEnabled:), on, status, on, nav);
+    __block BOOL done = NO, ok = NO;
+    ((void (*)(id, SEL, id, id, void (^)(BOOL)))objc_msgSend)(NSClassFromString(@"UAVKeyManager"),
+        @selector(setValue:forKey:callback:), value, key, ^(BOOL success) { done = YES; ok = success; });
+    for (NSUInteger i = 0; i < 100 && !done; i++) {
+        [[NSRunLoop mainRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
+    }
+    return done && ok;
 }
 @end
 
@@ -83,6 +98,13 @@ __attribute__((constructor)) static void RFInstallHooks(void) {
     Method orig = class_getInstanceMethod([UIImageView class], @selector(setImage:));
     Method swz = class_getInstanceMethod([UIImageView class], @selector(rf_setImage:));
     method_exchangeImplementations(orig, swz);
+    // DEBUG pilota AircraftLed (rimuovere in Fase 4): OFF a 3s, ON a 8s dopo lancio, solo con drone collegato.
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        NSLog(@"[RedFly] writeLEDs:NO -> %d", [RFLed writeLEDs:NO]);
+    });
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        NSLog(@"[RedFly] writeLEDs:YES -> %d", [RFLed writeLEDs:YES]);
+    });
 }
 
 @implementation UIImageView (RedFly)
