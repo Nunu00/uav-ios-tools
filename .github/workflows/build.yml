@@ -23,7 +23,8 @@ jobs:
           udid = subprocess.check_output(['xcrun','simctl','create','RedFlyTest',devtype]).decode().strip()
           try:
               subprocess.run(['xcrun','simctl','boot',udid], capture_output=True)
-              subprocess.run(['xcrun','simctl','bootstatus',udid,'-b'], capture_output=True, timeout=120)
+              try: subprocess.run(['xcrun','simctl','bootstatus',udid,'-b'], capture_output=True, timeout=300)
+              except subprocess.TimeoutExpired: pass
               env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0', UBSAN_OPTIONS='print_stacktrace=1')
               sys.exit(subprocess.run(['xcrun','simctl','spawn',udid,os.path.abspath('./build/run_tests_sim')], timeout=30, env=env).returncode)
           finally:
