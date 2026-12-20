@@ -22,7 +22,7 @@ jobs:
             RedFlyMods/RedFlyMods.m -o build/RedFlyMods.framework/RedFlyMods
           cp RedFlyMods/*.webp build/RedFlyMods.framework/
           cp RedFlyMods/RedFlyMods.h build/RedFlyMods.framework/
-      - name: Patch IPA (senza firma: firma SideStore su telefono)
+      - name: "Patch IPA (senza firma - SideStore su telefono)"
         run: python3 tools/patch_ipa.py base.ipa build/RedFlyMods.framework redfly-ios.ipa
       - uses: actions/upload-artifact@v4
         with: { name: redfly-ios, path: redfly-ios.ipa }
