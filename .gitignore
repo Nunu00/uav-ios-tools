@@ -1,3 +1,4 @@
-﻿_estrazione/
-fase2/jadx/
-__pycache__/
+pilot-3.ipa
+Payload/
+build/
+*.ipa

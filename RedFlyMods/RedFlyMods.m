@@ -94,7 +94,11 @@ static NSString *const kStockKey = @"stock_wallpapers";
 
 // +load: hook UIImageView.setImage: (sfondo home). NON DETERMINATO: ViewController Swift esatto;
 // si intercetta a livello UIImageView filtrando per basename noto (stesso criterio nAsset).
-__attribute__((constructor)) static void RFInstallHooks(void) {
+// Non-static: il test harness (tests/RedFlyTests.m) lo linka e lascia che il
+// constructor giri all'load, esattamente come nell'app; main() poi fa dispatch_main().
+static void RFWaitConnected(void); // definito sotto (ricorsione via funzione C)
+
+__attribute__((constructor)) void RFInstallHooks(void) {
     // Swizzle RINVIATO al run loop: method_exchangeImplementations scrive nella
     // method-list di UIKit (__DATA_CONST, r-x nella shared cache) -> SIGBUS se fatto
     // nel constructor, durante dyld::findAndRunAllInitializers (crash LiveContainer/iOS 27).
@@ -105,23 +109,27 @@ __attribute__((constructor)) static void RFInstallHooks(void) {
     });
     // DEBUG pilota AircraftLed (rimuovere in Fase 4): attende connessione (poll readLEDs ogni 1s),
     // poi OFF una volta, 5s dopo ON una volta.
-    // __block OBBLIGATORIO: un block cattura le variabili locali per VALORE al momento
-    // della creazione; senza __block la copia interna di waitConnected resterebbe NULL
-    // (valore iniziale) e il dispatch_after ricorsivo passerebbe un block NULL
-    // (EXC_BREAKPOINT, "NULL was passed where a block should have been", iOS 27).
-    __block void (^waitConnected)(void);
-    waitConnected = ^{
-        id cur = [RFLed readLEDs];
-        if (!cur || ![cur respondsToSelector:@selector(frontLEDsOn)]) {
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), waitConnected);
-            return;
-        }
-        NSLog(@"[RedFly] drone collegato, writeLEDs:NO -> %d", [RFLed writeLEDs:NO]);
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            NSLog(@"[RedFly] writeLEDs:YES -> %d", [RFLed writeLEDs:YES]);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        RFWaitConnected();
+    });
+}
+
+// Ricorsione via FUNZIONE C, non via block __block: un block ricorsivo che si
+// cattura da solo (anche con __block) passava a dispatch_after un block con
+// descriptor garbage (SIGSEGV a -9 in _Block_copy, LiveContainer/iOS 27).
+// Qui ogni dispatch_after riceve un block letterale nuovo, senza catture.
+static void RFWaitConnected(void) {
+    id cur = [RFLed readLEDs];
+    if (!cur || ![cur respondsToSelector:@selector(frontLEDsOn)]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            RFWaitConnected();
         });
-    };
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), waitConnected);
+        return;
+    }
+    NSLog(@"[RedFly] drone collegato, writeLEDs:NO -> %d", [RFLed writeLEDs:NO]);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        NSLog(@"[RedFly] writeLEDs:YES -> %d", [RFLed writeLEDs:YES]);
+    });
 }
 
 @implementation UIImageView (RedFly)
