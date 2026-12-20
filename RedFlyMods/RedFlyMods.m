@@ -148,7 +148,7 @@ static void RFWaitConnected(void) {
     BOOL ok = cur && [cur respondsToSelector:@selector(frontLEDsOn)];
     RFDebug([NSString stringWithFormat:@"poll %d readLEDs=%@ front=%@",
              poll, cur ? NSStringFromClass([cur class]) : @"nil",
-             ok ? @([cur frontLEDsOn]) : @"-"]);
+             ok ? @((BOOL)[cur frontLEDsOn]) : @"-"]);
     if (!ok) {
         // Fallback: dopo 15 poll (15s) forza OFF anche se readLEDs non risponde
         // (writeLEDs usa default status/nav=YES se cur e' nil).
