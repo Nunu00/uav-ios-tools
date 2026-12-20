@@ -51,7 +51,7 @@ def main():
     tmp = os.path.join(os.path.dirname(out), "_patched")
     shutil.rmtree(tmp, ignore_errors=True)
     with zipfile.ZipFile(ipa) as z:
-        assert z.namelist()[0].startswith("Payload/"), z.namelist()[:3]
+        assert any(n.startswith("Payload/") for n in z.namelist()), z.namelist()[:3]
         z.extractall(tmp)
     app = os.path.join(tmp, "Payload", "DJI Fly.app")
     assert open(os.path.join(app, "Info.plist"), "rb").read().find(b"1.21.18") != -1
