@@ -95,9 +95,14 @@ static NSString *const kStockKey = @"stock_wallpapers";
 // +load: hook UIImageView.setImage: (sfondo home). NON DETERMINATO: ViewController Swift esatto;
 // si intercetta a livello UIImageView filtrando per basename noto (stesso criterio nAsset).
 __attribute__((constructor)) static void RFInstallHooks(void) {
-    Method orig = class_getInstanceMethod([UIImageView class], @selector(setImage:));
-    Method swz = class_getInstanceMethod([UIImageView class], @selector(rf_setImage:));
-    method_exchangeImplementations(orig, swz);
+    // Swizzle RINVIATO al run loop: method_exchangeImplementations scrive nella
+    // method-list di UIKit (__DATA_CONST, r-x nella shared cache) -> SIGBUS se fatto
+    // nel constructor, durante dyld::findAndRunAllInitializers (crash LiveContainer/iOS 27).
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        Method orig = class_getInstanceMethod([UIImageView class], @selector(setImage:));
+        Method swz = class_getInstanceMethod([UIImageView class], @selector(rf_setImage:));
+        if (orig && swz) method_exchangeImplementations(orig, swz);
+    });
     // DEBUG pilota AircraftLed (rimuovere in Fase 4): attende connessione (poll readLEDs ogni 1s),
     // poi OFF una volta, 5s dopo ON una volta.
     void (^waitConnected)(void);
