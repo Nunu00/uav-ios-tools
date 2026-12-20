@@ -98,13 +98,21 @@ __attribute__((constructor)) static void RFInstallHooks(void) {
     Method orig = class_getInstanceMethod([UIImageView class], @selector(setImage:));
     Method swz = class_getInstanceMethod([UIImageView class], @selector(rf_setImage:));
     method_exchangeImplementations(orig, swz);
-    // DEBUG pilota AircraftLed (rimuovere in Fase 4): OFF a 3s, ON a 8s dopo lancio, solo con drone collegato.
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        NSLog(@"[RedFly] writeLEDs:NO -> %d", [RFLed writeLEDs:NO]);
-    });
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        NSLog(@"[RedFly] writeLEDs:YES -> %d", [RFLed writeLEDs:YES]);
-    });
+    // DEBUG pilota AircraftLed (rimuovere in Fase 4): attende connessione (poll readLEDs ogni 1s),
+    // poi OFF una volta, 5s dopo ON una volta.
+    void (^waitConnected)(void);
+    waitConnected = ^{
+        id cur = [RFLed readLEDs];
+        if (!cur || ![cur respondsToSelector:@selector(frontLEDsOn)]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), waitConnected);
+            return;
+        }
+        NSLog(@"[RedFly] drone collegato, writeLEDs:NO -> %d", [RFLed writeLEDs:NO]);
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            NSLog(@"[RedFly] writeLEDs:YES -> %d", [RFLed writeLEDs:YES]);
+        });
+    };
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), waitConnected);
 }
 
 @implementation UIImageView (RedFly)
