@@ -62,9 +62,12 @@ static void check(BOOL cond, const char *msg) {
 int main(int argc, const char *argv[]) {
     (void)argc; (void)argv;
     fprintf(stderr, "[test] START\n"); fflush(stderr);
-    NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
+    NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init]; (void)pool;
     fprintf(stderr, "[test] pool OK\n"); fflush(stderr);
-    gWrites = [NSMutableArray array];
+    // RETAIN obbligatorio: [NSMutableArray array] e' autoreleased e il pool
+    // del thread principale viene svuotato quando dispatch_main esce
+    // (heap-use-after-free in setValue, ASan).
+    gWrites = [[NSMutableArray alloc] init];
     const char *envFail = getenv("RF_TEST_FAIL_READS");
     if (envFail) gFailReads = atoi(envFail);
 
