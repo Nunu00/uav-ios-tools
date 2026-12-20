@@ -45,8 +45,10 @@ static NSMutableArray<NSNumber *> *gWrites;
     return [[UAVLEDsSettings alloc] init];
 }
 + (void)setValue:(id)value forKey:(id)key callback:(void (^)(BOOL))cb {
+    fprintf(stderr, "[stub] setValue ENTER value=%p key=%p isa(value)=%p\n", (void *)value, (void *)key, *(void **)((char *)value)); fflush(stderr);
     [gWrites addObject:@([value frontLEDsOn])];
     if (cb) cb(YES);
+    fprintf(stderr, "[stub] setValue EXIT\n"); fflush(stderr);
 }
 @end
 
