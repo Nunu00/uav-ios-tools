@@ -90,6 +90,7 @@ static NSString *const kStockKey = @"stock_wallpapers";
     for (NSUInteger i = 0; i < 100 && !done; i++) {
         [[NSRunLoop mainRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
     }
+    NSLog(@"[RFLed] setValue done=%d ok=%d", done, ok);
     return done && ok;
 }
 @end
@@ -120,17 +121,54 @@ __attribute__((constructor)) void RFInstallHooks(void) {
 // cattura da solo (anche con __block) passava a dispatch_after un block con
 // descriptor garbage (SIGSEGV a -9 in _Block_copy, LiveContainer/iOS 27).
 // Qui ogni dispatch_after riceve un block letterale nuovo, senza catture.
+
+// DEBUG device (rimuovere in Fase 4): overlay a schermo, senza bisogno di console.
+static UILabel *gDebugLabel = nil;
+static void RFDebug(NSString *msg) {
+    NSLog(@"[RedFly] %@", msg);
+    if (!gDebugLabel) {
+        UIWindow *win = nil;
+        for (UIWindow *w in [UIApplication sharedApplication].windows) if (w.isKeyWindow) { win = w; break; }
+        if (!win && [UIApplication sharedApplication].windows.count) win = [UIApplication sharedApplication].windows.firstObject;
+        if (!win) return;
+        gDebugLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 80, 340, 110)];
+        gDebugLabel.numberOfLines = 0;
+        gDebugLabel.font = [UIFont monospacedSystemFontOfSize:13 weight:UIFontWeightBold];
+        gDebugLabel.textColor = [UIColor yellowColor];
+        gDebugLabel.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.65];
+        [win addSubview:gDebugLabel];
+    }
+    gDebugLabel.text = msg;
+}
+
 static void RFWaitConnected(void) {
+    static int poll = 0;
+    poll++;
     id cur = [RFLed readLEDs];
-    if (!cur || ![cur respondsToSelector:@selector(frontLEDsOn)]) {
+    BOOL ok = cur && [cur respondsToSelector:@selector(frontLEDsOn)];
+    RFDebug([NSString stringWithFormat:@"poll %d readLEDs=%@ front=%@",
+             poll, cur ? NSStringFromClass([cur class]) : @"nil",
+             ok ? @([cur frontLEDsOn]) : @"-"]);
+    if (!ok) {
+        // Fallback: dopo 15 poll (15s) forza OFF anche se readLEDs non risponde
+        // (writeLEDs usa default status/nav=YES se cur e' nil).
+        if (poll >= 15) {
+            RFDebug(@"FORZA writeLEDs:NO (poll 15, readLEDs non ok)");
+            BOOL r = [RFLed writeLEDs:NO];
+            RFDebug([NSString stringWithFormat:@"writeLEDs:NO -> %d", r]);
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                RFDebug([NSString stringWithFormat:@"writeLEDs:YES -> %d", [RFLed writeLEDs:YES]]);
+            });
+            return;
+        }
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             RFWaitConnected();
         });
         return;
     }
-    NSLog(@"[RedFly] drone collegato, writeLEDs:NO -> %d", [RFLed writeLEDs:NO]);
+    RFDebug([NSString stringWithFormat:@"writeLEDs:NO -> %d", [RFLed writeLEDs:NO]]);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        NSLog(@"[RedFly] writeLEDs:YES -> %d", [RFLed writeLEDs:YES]);
+        RFDebug([NSString stringWithFormat:@"writeLEDs:YES -> %d", [RFLed writeLEDs:YES]]);
     });
 }
 
