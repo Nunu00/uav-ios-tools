@@ -14,6 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface RFMods : NSObject
 + (BOOL)stockWallpapers;               // NSUserDefaults "redfly_appearance.stock_wallpapers", default YES
 + (void)setStockWallpapers:(BOOL)stock;
++ (BOOL)isKnownBasename:(NSString *)basename;
 + (NSString *)assetPathForBasename:(NSString *)basename; // "" se basename non noto
 + (UIImage *)redflyImageForBasename:(NSString *)basename;
 @end

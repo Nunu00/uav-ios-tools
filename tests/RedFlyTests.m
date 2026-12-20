@@ -15,6 +15,13 @@ static int gFailReads = 2; // readLEDs -> nil per i primi N poll (drone non conn
 static int gReadCalls = 0;
 static NSMutableArray<NSNumber *> *gWrites;
 
+@interface UAVLEDsSettings : NSObject
+@end
+@interface UAVFlightControllerKey : NSObject
+@end
+@interface UAVKeyManager : NSObject
+@end
+
 @implementation UAVLEDsSettings { BOOL _frontLEDsOn; }
 + (id)valueWithFrontLEDsOn:(BOOL)f statusIndicatorOn:(BOOL)s rearLEDsOn:(BOOL)r navigationEnabled:(BOOL)n {
     UAVLEDsSettings *v = [[self alloc] init];
@@ -50,7 +57,8 @@ int main(int argc, const char *argv[]) {
     (void)argc; (void)argv;
     NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
     gWrites = [NSMutableArray array];
-    if (const char *e = getenv("RF_TEST_FAIL_READS")) gFailReads = atoi(e);
+    const char *envFail = getenv("RF_TEST_FAIL_READS");
+    if (envFail) gFailReads = atoi(envFail);
 
     // --- Logica pura (niente UIKit, niente dispatch) ---
     check([RFLed nTarget:YES] == 0xEF && [RFLed nTarget:NO] == 0x00, "nTarget");
