@@ -1,0 +1,1269 @@
+[
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\DJI Fly",
+  "size": 392139632,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 166,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 32768,
+     "cryptsize": 309362688,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 382410000,
+     "datasize": 9729632
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\AFNetworking.framework\\AFNetworking",
+  "size": 486000,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 28,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 163840,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 455776,
+     "datasize": 30224
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\ActivationService.framework\\ActivationService",
+  "size": 35520,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19104
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\AliyunOSSiOS.framework\\AliyunOSSiOS",
+  "size": 917152,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 28,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 327680,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 876320,
+     "datasize": 40832
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\DataAccessAdaptor.framework\\DataAccessAdaptor",
+  "size": 35520,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19104
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\DualStitcher.framework\\DualStitcher",
+  "size": 11651552,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 32,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 6537216,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 11344928,
+     "datasize": 306624
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FBAEMKit.framework\\FBAEMKit",
+  "size": 607856,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 33,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.0.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 229376,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 574608,
+     "datasize": 33248
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FBSDKCoreKit.framework\\FBSDKCoreKit",
+  "size": 3374592,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 55,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.0.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 1228800,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 3272800,
+     "datasize": 101792
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FBSDKCoreKit_Basics.framework\\FBSDKCoreKit_Basics",
+  "size": 162672,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 22,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.0.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 49152,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 140416,
+     "datasize": 22256
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FBSDKLoginKit.framework\\FBSDKLoginKit",
+  "size": 937200,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 45,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.0.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 327680,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 895824,
+     "datasize": 41376
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FBSDKShareKit.framework\\FBSDKShareKit",
+  "size": 817392,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 53,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.0.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 262144,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 778928,
+     "datasize": 38464
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FPVWidgetSystem.framework\\FPVWidgetSystem",
+  "size": 35504,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19088
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\FileUploaderSDK.framework\\FileUploaderSDK",
+  "size": 9197744,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 21,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "18.2.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 5128192,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 8951824,
+     "datasize": 245920
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\HNN.framework\\HNN",
+  "size": 4114096,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 24,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 2080768,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 3994048,
+     "datasize": 120048
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\LogicSystem.framework\\LogicSystem",
+  "size": 35504,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19088
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\MKMediaEditor.framework\\MKMediaEditor",
+  "size": 9821264,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 42,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 6062080,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 9559952,
+     "datasize": 261312
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\MiniOpenCV.framework\\MiniOpenCV",
+  "size": 1618000,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 20,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.0.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 1228800,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 1559808,
+     "datasize": 58192
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\MltDenoiseDynamic.framework\\MltDenoiseDynamic",
+  "size": 7598256,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 31,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 4685824,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 7391968,
+     "datasize": 206288
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\MltND.framework\\MltND",
+  "size": 77920,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 27,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 16384,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 57808,
+     "datasize": 20112
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\MltTonalEnhance.framework\\MltTonalEnhance",
+  "size": 337104,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 25,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 147456,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 310592,
+     "datasize": 26512
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\RKVO_I.framework\\RKVO_I",
+  "size": 178096,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 21,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "18.2.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 49152,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 155584,
+     "datasize": 22512
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\RealReachability.framework\\RealReachability",
+  "size": 171792,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 25,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "18.1.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 49152,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 149376,
+     "datasize": 22416
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\TTNetworkManager.framework\\TTNetworkManager",
+  "size": 5641728,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 31,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 5013504,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 5483872,
+     "datasize": 157856
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\ToneEnhancement.framework\\ToneEnhancement",
+  "size": 434224,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 27,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 229376,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 405344,
+     "datasize": 28880
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\UAVAPPBusiness.framework\\UAVAPPBusiness",
+  "size": 35488,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19072
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\UAVAppService.framework\\UAVAppService",
+  "size": 35504,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19088
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\UAVFlightRestrict.framework\\UAVFlightRestrict",
+  "size": 35520,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19104
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\UAVPlayback.framework\\UAVPlayback",
+  "size": 35488,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 14,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 0,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16416,
+     "datasize": 19072
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\UniversalStatistics.framework\\UniversalStatistics",
+  "size": 2346592,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 32,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 819200,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 2270272,
+     "datasize": 76320
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\YYText.framework\\YYText",
+  "size": 875200,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 28,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "26.4.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 360448,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 835424,
+     "datasize": 39776
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\audiohighlight.framework\\audiohighlight",
+  "size": 194752,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 30,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "18.2.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 81920,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 171824,
+     "datasize": 22928
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\dmnn.framework\\dmnn",
+  "size": 3122896,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 24,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 1736704,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 3027392,
+     "datasize": 95504
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\effect-sdk.framework\\effect-sdk",
+  "size": 28131472,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 93,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 21217280,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 27416704,
+     "datasize": 714768
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\effect-sdk2.framework\\effect-sdk2",
+  "size": 7562896,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 50,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 6864896,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 7357376,
+     "datasize": 205520
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\ilink_live.framework\\ilink_live",
+  "size": 9080208,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 30,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 8372224,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 8837200,
+     "datasize": 243008
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\infer.framework\\infer",
+  "size": 10180624,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 25,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 32768,
+     "cryptsize": 5505024,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 9910400,
+     "datasize": 270224
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\libswift_Concurrency.dylib",
+  "size": 417072,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 19,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 262144,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 388624,
+     "datasize": 28448
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\lightShared.framework\\lightShared",
+  "size": 5453760,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 22,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "12.0.0",
+     "sdk": "16.1.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 2883584,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 5300496,
+     "datasize": 153264
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\ml_ns.framework\\ml_ns",
+  "size": 8080944,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 29,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 6062080,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 7862720,
+     "datasize": 218224
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\ml_vc.framework\\ml_vc",
+  "size": 2855920,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 24,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 1933312,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 2767072,
+     "datasize": 88848
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\ml_vot.framework\\ml_vot",
+  "size": 17204528,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 29,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 12173312,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 16760416,
+     "datasize": 444112
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\mrtc_core.framework\\mrtc_core",
+  "size": 2335440,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 20,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 1540096,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 2259488,
+     "datasize": 75952
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\nd_filter.framework\\nd_filter",
+  "size": 333760,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 29,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "13.0.0",
+     "sdk": "18.2.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 32768,
+     "cryptsize": 131072,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 307312,
+     "datasize": 26448
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\nuisdk.framework\\nuisdk",
+  "size": 2570192,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 23,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 1884160,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 2488400,
+     "datasize": 81792
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\openmcv2.framework\\openmcv2",
+  "size": 9334688,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 28,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 7012352,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 9085376,
+     "datasize": 249312
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\Frameworks\\voice_control.framework\\voice_control",
+  "size": 6781888,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 20,
+   "cmds": {
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 4374528,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 6595776,
+     "datasize": 186112
+    }
+   }
+  }
+ },
+ {
+  "path": "\\ipa\\Payload\\DJI Fly.app\\PlugIns\\BackgroundDownloadExtension.appex\\BackgroundDownloadExtension",
+  "size": 153056,
+  "macho": {
+   "fat": false,
+   "offset": 0,
+   "cputype": 16777228,
+   "cputype_hex": "0x100000c",
+   "ncmds": 44,
+   "cmds": {
+    "LC_BUILD_VERSION": {
+     "platform": 2,
+     "minos": "16.2.0",
+     "sdk": "26.5.0",
+     "ntools": 1
+    },
+    "LC_ENCRYPTION_INFO_64": {
+     "cryptoff": 16384,
+     "cryptsize": 65536,
+     "cryptid": 0,
+     "pad": 0
+    },
+    "LC_CODE_SIGNATURE": {
+     "dataoff": 130384,
+     "datasize": 22672
+    }
+   }
+  }
+ }
+]

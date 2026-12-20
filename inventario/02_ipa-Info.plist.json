@@ -1,0 +1,276 @@
+{
+ "CFBundlePackageType": "APPL",
+ "UILaunchStoryboardName": "LaunchScreen",
+ "NSBluetoothAlwaysUsageDescription": "DJI Fly uses Bluetooth to communicate with DJI devices.",
+ "NSLocationAlwaysUsageDescription": "DJI Fly will show your location on the map to help you know the relative position of you and your aircraft.",
+ "CLIENT_ID": "393951010070-f206fa71m07a7v7j90gbunflh4n2dcuh.apps.googleusercontent.com",
+ "DTPlatformVersion": "26.5",
+ "DTSDKBuild": "23F73",
+ "CFBundleIcons~ipad": {
+  "CFBundlePrimaryIcon": {
+   "CFBundleIconFiles": [
+    "Icon60x60",
+    "Icon76x76"
+   ],
+   "CFBundleIconName": "Icon"
+  }
+ },
+ "LSRequiresIPhoneOS": true,
+ "NSCameraUsageDescription": "DJI Fly will use your phone camera to take photos.",
+ "NSSupportsLiveActivities": true,
+ "LSSupportsOpeningDocumentsInPlace": true,
+ "FacebookClientToken": "53fcad538aac4582edd63b9f2922ee57",
+ "CFBundleDocumentTypes": [
+  {
+   "CFBundleTypeName": "Public Audio File",
+   "LSItemContentTypes": [
+    "public.audio"
+   ],
+   "CFBundleTypeIconFiles": [],
+   "LSHandlerRank": "Default"
+  }
+ ],
+ "DTXcodeBuild": "17F42",
+ "CFBundleLocalizations": [
+  "zh-Hans",
+  "zh-Hant",
+  "en",
+  "fr",
+  "ja",
+  "de",
+  "ko",
+  "es",
+  "it",
+  "ru",
+  "pt-BR",
+  "pl",
+  "tr",
+  "id",
+  "th",
+  "ar",
+  "nl"
+ ],
+ "PHPhotoLibraryPreventAutomaticLimitedAccessAlert": true,
+ "CFBundleIdentifier": "com.dji.golite",
+ "UIFileSharingEnabled": true,
+ "UIDeviceFamily": [
+  1,
+  2
+ ],
+ "WiFiAwareServices": {
+  "_media-sync._udp": {
+   "Subscribable": {}
+  }
+ },
+ "LSApplicationQueriesSchemes": [
+  "djisimulator",
+  "caacUom",
+  "LightCut",
+  "LightCutINT",
+  "file",
+  "snssdk1128",
+  "sinaweibohd",
+  "sinaweibosso",
+  "sinaweibohdsso",
+  "sinaweibo",
+  "weibosdk",
+  "weibosdk2.5",
+  "wechat",
+  "weixin",
+  "weixinULAPI",
+  "weixinURLParamsAPI",
+  "fbauth2",
+  "fbauth",
+  "fb-messenger",
+  "fb-messenger-share-api",
+  "fbapi20130214",
+  "fbapi",
+  "fbshareextension",
+  "instagram",
+  "whatsapp",
+  "twitter",
+  "twitterauth",
+  "alipay",
+  "alipays",
+  "cmblife",
+  "snssdk1233",
+  "snssdk1180",
+  "douyinopensdk",
+  "douyinsharesdk",
+  "douyinliteopensdk",
+  "youtube",
+  "baidumap",
+  "iosamap",
+  "comgooglemaps",
+  "qqmap"
+ ],
+ "CFBundleInfoDictionaryVersion": "6.0",
+ "CFBundleIcons": {
+  "CFBundlePrimaryIcon": {
+   "CFBundleIconFiles": [
+    "Icon60x60"
+   ],
+   "CFBundleIconName": "Icon"
+  }
+ },
+ "CFBundleSupportedPlatforms": [
+  "iPhoneOS"
+ ],
+ "NSUserTrackingUsageDescription": "Your data will be used for customized services.",
+ "UIRequiresFullScreen": true,
+ "NSMotionUsageDescription": "Used for synchronizing flight safety information, compliance information, and more.",
+ "FacebookAutoLogAppEventsEnabled": false,
+ "MinimumOSVersion": "13.0",
+ "NSBluetoothPeripheralUsageDescription": "DJI Fly uses Bluetooth to communicate with DJI devices.",
+ "NSPhotoLibraryAddUsageDescription": "DJI Fly will access the Camera Roll when saving the photos and video or importing photos and videos.",
+ "CFBundleName": "DJI Fly",
+ "CFBundleShortVersionString": "1.21.18",
+ "FacebookAutoInitEnabled": false,
+ "UIStatusBarHidden": true,
+ "UIBackgroundModes": [
+  "audio",
+  "bluetooth-central",
+  "external-accessory"
+ ],
+ "UIRequiredDeviceCapabilities": [
+  "arm64"
+ ],
+ "UIAppFonts": [
+  "Roboto-Bold.ttf",
+  "Roboto-BoldCondensed.ttf",
+  "Roboto-Regular.ttf",
+  "RobotoCondensed-Regular.ttf",
+  "Roboto-Medium.ttf"
+ ],
+ "FirebaseDataCollectionDefaultEnabled": false,
+ "UIViewControllerBasedStatusBarAppearance": true,
+ "NSLocationTemporaryUsageDescriptionDictionary": {
+  "ABCfly_precise_position_access_dialog_content": "Enable Precise Location services and app permissions for your mobile device to make sure your location can be determined accurately."
+ },
+ "CFBundleExecutable": "DJI Fly",
+ "NSLocalNetworkUsageDescription": "DJI Fly uses Local Network when connecting some type of products.",
+ "UISupportedInterfaceOrientations~ipad": [
+  "UIInterfaceOrientationPortrait",
+  "UIInterfaceOrientationPortraitUpsideDown",
+  "UIInterfaceOrientationLandscapeLeft",
+  "UIInterfaceOrientationLandscapeRight"
+ ],
+ "NSAppleMusicUsageDescription": "DJI Fly will use the music in your Apple Music as the soundtrack for the video you edited.",
+ "FacebookAppID": "909353089456562",
+ "DTAppStoreToolsBuild": "27B47",
+ "BuildMachineOSBuild": "25E246",
+ "DTPlatformName": "iphoneos",
+ "UAVStartupExternalControllerAccessoryProtocols": [
+  "com.dji.common",
+  "com.dji.logiclink"
+ ],
+ "NSMicrophoneUsageDescription": "DJI Fly will record sound with the Microphone when shooting video or Livestreaming with DJI devices.",
+ "UIApplicationSceneManifest": {
+  "UIApplicationSupportsMultipleScenes": false,
+  "UISceneConfigurations": {
+   "UIWindowSceneSessionRoleApplication": [
+    {
+     "UISceneConfigurationName": "Default Configuration",
+     "UISceneDelegateClassName": "SceneDelegate"
+    }
+   ]
+  }
+ },
+ "NSLocationWhenInUseUsageDescription": "DJI Fly will show your location on the map to help you know the relative position of you and your aircraft.",
+ "CFBundleVersion": "1306",
+ "CFBundleDevelopmentRegion": "en",
+ "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+ "CFBundleURLTypes": [
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "weibo",
+   "CFBundleURLSchemes": [
+    "wb1612290045"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "weixin",
+   "CFBundleURLSchemes": [
+    "wx8517680bca801dcc"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "facebook",
+   "CFBundleURLSchemes": [
+    "fb909353089456562"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "com.dji.golite",
+   "CFBundleURLSchemes": [
+    "djiGolite"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLSchemes": [
+    "com.googleusercontent.apps.393951010070-f206fa71m07a7v7j90gbunflh4n2dcuh"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "com.dji.virtualflight",
+   "CFBundleURLSchemes": [
+    "DFSM"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "djifly",
+   "CFBundleURLSchemes": [
+    "djifly"
+   ]
+  },
+  {
+   "CFBundleTypeRole": "Editor",
+   "CFBundleURLName": "douyin",
+   "CFBundleURLSchemes": [
+    "aw6voy9klfvv37do"
+   ]
+  }
+ ],
+ "NSLocationAlwaysAndWhenInUseUsageDescription": "DJI Fly will show your location on the map to help you know the relative position of you and your aircraft.",
+ "DTSDKName": "iphoneos26.5",
+ "NSAccessorySetupKitSupports": [
+  "WiFi"
+ ],
+ "NSBonjourServices": [
+  "_uavfly._tcp"
+ ],
+ "NSAppTransportSecurity": {
+  "NSAllowsArbitraryLoads": false,
+  "NSAllowsLocalNetworking": true,
+  "NSExceptionDomains": {
+   "flysafe-7qgvdlsy.aasky.net": {
+    "NSExceptionAllowsInsecureHTTPLoads": true,
+    "NSIncludesSubdomains": true
+   },
+   "weibo.com": {
+    "NSExceptionAllowsInsecureHTTPLoads": true,
+    "NSIncludesSubdomains": true
+   }
+  }
+ },
+ "DTPlatformBuild": "23F73",
+ "UISupportedExternalAccessoryProtocols": [
+  "com.dji.video",
+  "com.dji.protocol",
+  "com.dji.common",
+  "com.dji.logiclink",
+  "com.dji.fly"
+ ],
+ "DTXcode": "2650",
+ "NSPhotoLibraryUsageDescription": "DJI Fly will access the Camera Roll when saving the photos and video or importing photos and videos.",
+ "UISupportedInterfaceOrientations": [
+  "UIInterfaceOrientationLandscapeLeft",
+  "UIInterfaceOrientationLandscapeRight"
+ ]
+}

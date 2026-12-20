@@ -1,0 +1,36 @@
+name: build-redfly-ios
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Download IPA base (hash-verificato)
+        run: |
+          curl -L -o base.ipa "${{ secrets.IPA_URL }}"
+          echo "2B4F9781C574DCCD6371755E6D34DF05BCA257FC8625D034A22D1184D09F2DCD  base.ipa" | shasum -a 256 -c -
+      - name: Compila RedFlyMods.framework (arm64)
+        run: |
+          mkdir -p build/RedFlyMods.framework
+          xcrun --sdk iphoneos clang -dynamiclib -arch arm64 -isysroot $(xcrun --sdk iphoneos --show-sdk-path) \
+            -framework Foundation -framework UIKit -framework ImageIO -framework MobileCoreServices \
+            -install_name @rpath/RedFlyMods.framework/RedFlyMods \
+            RedFlyMods/RedFlyMods.m -o build/RedFlyMods.framework/RedFlyMods
+          cp RedFlyMods/*.webp build/RedFlyMods.framework/
+          cp RedFlyMods/RedFlyMods.h build/RedFlyMods.framework/
+      - name: Patch IPA
+        run: python3 tools/patch_ipa.py base.ipa build/RedFlyMods.framework redfly-ios.ipa
+      - name: Firma (Apple ID personale)
+        env:
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          IDENTITY: ${{ secrets.CODESIGN_IDENTITY }}
+        run: |
+          unzip -q redfly-ios.ipa -d patched
+          bash tools/sign.sh "patched/Payload/DJI Fly.app"
+          cd patched && zip -qr ../redfly-ios-signed.ipa Payload && cd ..
+      - uses: actions/upload-artifact@v4
+        with: { name: redfly-ios-signed, path: redfly-ios-signed.ipa }

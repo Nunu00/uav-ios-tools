@@ -1,0 +1,359 @@
+[
+ {
+  "AFNetworking.framework": {
+   "CFBundleIdentifier": "com.alamofire.AFNetworking",
+   "CFBundleShortVersionString": "4.0.1",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "ActivationService.framework": {
+   "CFBundleIdentifier": "com.uav.ActivationService",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "AliyunOSSiOS.framework": {
+   "CFBundleIdentifier": "org.cocoapods.AliyunOSSiOS",
+   "CFBundleShortVersionString": "2.10.8",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "DataAccessAdaptor.framework": {
+   "CFBundleIdentifier": "com.uav.DataAccessAdaptor",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "DualStitcher.framework": {
+   "CFBundleIdentifier": "DualStitcher",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "FBAEMKit.framework": {
+   "CFBundleIdentifier": "com.facebook.sdk.FBAEMKit",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "17.4.0",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "FBSDKCoreKit.framework": {
+   "CFBundleIdentifier": "com.facebook.sdk.FBSDKCoreKit",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "17.4.0",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "FBSDKCoreKit_Basics.framework": {
+   "CFBundleIdentifier": "com.facebook.sdk.FBSDKCoreKitBasics",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "17.4.0",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "FBSDKLoginKit.framework": {
+   "CFBundleIdentifier": "com.facebook.sdk.FBSDKLoginKit",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "17.4.0",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "FBSDKShareKit.framework": {
+   "CFBundleIdentifier": "com.facebook.sdk.FBSDKShareKit",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "17.4.0",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "FPVWidgetSystem.framework": {
+   "CFBundleIdentifier": "com.uav.FPVWidgetSystem",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "FileUploaderSDK.framework": {
+   "CFBundleIdentifier": "com.common.FileUploaderSDK",
+   "CFBundleShortVersionString": "1.1.18",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "HNN.framework": {
+   "CFBundleIdentifier": "com.alibaba.MNN",
+   "CFBundleShortVersionString": "3.1.2",
+   "CFBundleVersion": "3.1.2",
+   "MinimumOSVersion": "9.0"
+  }
+ },
+ {
+  "LogicSystem.framework": {
+   "CFBundleIdentifier": "com.uav.LogicSystem",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "MKMediaEditor.framework": {
+   "CFBundleIdentifier": "org.psychic.MKMediaEditor",
+   "CFBundleShortVersionString": "1.5.12",
+   "CFBundleVersion": "10512",
+   "MinimumOSVersion": "11.0"
+  }
+ },
+ {
+  "MiniOpenCV.framework": {
+   "CFBundleIdentifier": "com.psychic.MiniOpenCV",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12"
+  }
+ },
+ {
+  "MltDenoiseDynamic.framework": {
+   "CFBundleIdentifier": "oliver.MltDenoiseDynamic",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "MltND.framework": {
+   "CFBundleIdentifier": "com.MltND.MltND",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "MltTonalEnhance.framework": {
+   "CFBundleIdentifier": "com.MltTonalEnhance.MltTonalEnhance",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "RKVO_I.framework": {
+   "CFBundleIdentifier": "com.jjjz.app.RKVO-I",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "RealReachability.framework": {
+   "CFBundleIdentifier": "qc.RealReachability",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "TTNetworkManager.framework": {
+   "CFBundleIdentifier": "-23.TTNetworkManagerFramework",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "8.0"
+  }
+ },
+ {
+  "ToneEnhancement.framework": {
+   "CFBundleIdentifier": "com.psychic.ToneEnhancement",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "UAVAPPBusiness.framework": {
+   "CFBundleIdentifier": "uav.UAVAPPBusiness",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "UAVAppService.framework": {
+   "CFBundleIdentifier": "com.uav.UAVAppService",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "UAVFlightRestrict.framework": {
+   "CFBundleIdentifier": "com.uav.UAVFlightRestrict",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "UAVPlayback.framework": {
+   "CFBundleIdentifier": "uav.com.playback",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "UniversalStatistics.framework": {
+   "CFBundleIdentifier": "org.cocoapods.UniversalStatistics",
+   "CFBundleShortVersionString": "0.1.2",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "YYText.framework": {
+   "CFBundleIdentifier": "org.cocoapods.YYText",
+   "CFBundleShortVersionString": "1.0.7",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13.0"
+  }
+ },
+ {
+  "audiohighlight.framework": {
+   "CFBundleIdentifier": "test.audiohighlight",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12"
+  }
+ },
+ {
+  "dmnn.framework": {
+   "CFBundleIdentifier": "com.uav.dmnn",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "effect-sdk.framework": {
+   "CFBundleIdentifier": "com.bytedance.iesiccv.tobsdk",
+   "CFBundleShortVersionString": "4.4.2",
+   "CFBundleVersion": "1.0",
+   "MinimumOSVersion": "8.0"
+  }
+ },
+ {
+  "effect-sdk2.framework": {
+   "CFBundleIdentifier": "com.bytedance.iesiccv.tobsdk.videodeflicker",
+   "CFBundleShortVersionString": "4.7.3",
+   "CFBundleVersion": "1.0",
+   "MinimumOSVersion": "9.0"
+  }
+ },
+ {
+  "ilink_live.framework": {
+   "CFBundleIdentifier": "com.tencent.ilinklive",
+   "CFBundleShortVersionString": "0.1.0",
+   "CFBundleVersion": "0.1.0",
+   "MinimumOSVersion": "9.0"
+  }
+ },
+ {
+  "infer.framework": {
+   "CFBundleIdentifier": "com.uav.infer",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "libswift_Concurrency.dylib": {
+   "Info.plist": "ASSENTE"
+  }
+ },
+ {
+  "lightShared.framework": {
+   "CFBundleIdentifier": "com.light.kmm.lightShared",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "12.0"
+  }
+ },
+ {
+  "ml_ns.framework": {
+   "CFBundleIdentifier": "com.dji.ml-ns",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "ml_vc.framework": {
+   "CFBundleIdentifier": "com.dji.ml-vc",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "ml_vot.framework": {
+   "CFBundleIdentifier": "com.mlkit.ml-vot",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "mrtc_core.framework": {
+   "CFBundleIdentifier": "com.plt.mrtccore",
+   "CFBundleShortVersionString": "1.0.0",
+   "CFBundleVersion": "1.0.0",
+   "MinimumOSVersion": "11.0"
+  }
+ },
+ {
+  "nd_filter.framework": {
+   "CFBundleIdentifier": "test.nd-filter",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "13"
+  }
+ },
+ {
+  "nuisdk.framework": {
+   "CFBundleIdentifier": "alibaba.idst.nuisdk",
+   "CFBundleShortVersionString": "1.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "11.0"
+  }
+ },
+ {
+  "openmcv2.framework": {
+   "CFBundleIdentifier": "org.opencv",
+   "CFBundleShortVersionString": "4.10.0",
+   "CFBundleVersion": "4.10.0",
+   "MinimumOSVersion": "9.0"
+  }
+ },
+ {
+  "voice_control.framework": {
+   "CFBundleIdentifier": "com.example.voicecontrol",
+   "CFBundleShortVersionString": "1.0.0",
+   "CFBundleVersion": "1",
+   "MinimumOSVersion": "11.0"
+  }
+ }
+]

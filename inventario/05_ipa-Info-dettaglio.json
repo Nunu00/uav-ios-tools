@@ -1,0 +1,114 @@
+{
+ "UIBackgroundModes": [
+  "audio",
+  "bluetooth-central",
+  "external-accessory"
+ ],
+ "UIRequiredDeviceCapabilities": [
+  "arm64"
+ ],
+ "UISupportedInterfaceOrientations": [
+  "UIInterfaceOrientationLandscapeLeft",
+  "UIInterfaceOrientationLandscapeRight"
+ ],
+ "UISupportedInterfaceOrientations~ipad": [
+  "UIInterfaceOrientationPortrait",
+  "UIInterfaceOrientationPortraitUpsideDown",
+  "UIInterfaceOrientationLandscapeLeft",
+  "UIInterfaceOrientationLandscapeRight"
+ ],
+ "CFBundleLocalizations": [
+  "zh-Hans",
+  "zh-Hant",
+  "en",
+  "fr",
+  "ja",
+  "de",
+  "ko",
+  "es",
+  "it",
+  "ru",
+  "pt-BR",
+  "pl",
+  "tr",
+  "id",
+  "th",
+  "ar",
+  "nl"
+ ],
+ "CFBundleDevelopmentRegion": "en",
+ "CFBundleDocumentTypes": [
+  {
+   "CFBundleTypeName": "Public Audio File",
+   "LSItemContentTypes": [
+    "public.audio"
+   ],
+   "CFBundleTypeIconFiles": [],
+   "LSHandlerRank": "Default"
+  }
+ ],
+ "UISupportedExternalAccessoryProtocols": [
+  "com.dji.video",
+  "com.dji.protocol",
+  "com.dji.common",
+  "com.dji.logiclink",
+  "com.dji.fly"
+ ],
+ "UAVStartupExternalControllerAccessoryProtocols": [
+  "com.dji.common",
+  "com.dji.logiclink"
+ ],
+ "WiFiAwareServices": {
+  "_media-sync._udp": {
+   "Subscribable": {}
+  }
+ },
+ "NSBonjourServices": [
+  "_uavfly._tcp"
+ ],
+ "NSAccessorySetupKitSupports": [
+  "WiFi"
+ ],
+ "UIApplicationSceneManifest": {
+  "UIApplicationSupportsMultipleScenes": false,
+  "UISceneConfigurations": {
+   "UIWindowSceneSessionRoleApplication": [
+    {
+     "UISceneConfigurationName": "Default Configuration",
+     "UISceneDelegateClassName": "SceneDelegate"
+    }
+   ]
+  }
+ },
+ "CFBundleIcons": {
+  "CFBundlePrimaryIcon": {
+   "CFBundleIconFiles": [
+    "Icon60x60"
+   ],
+   "CFBundleIconName": "Icon"
+  }
+ },
+ "UIFileSharingEnabled": true,
+ "LSSupportsOpeningDocumentsInPlace": true,
+ "NSAppTransportSecurity": {
+  "NSAllowsArbitraryLoads": false,
+  "NSAllowsLocalNetworking": true,
+  "NSExceptionDomains": {
+   "flysafe-7qgvdlsy.aasky.net": {
+    "NSExceptionAllowsInsecureHTTPLoads": true,
+    "NSIncludesSubdomains": true
+   },
+   "weibo.com": {
+    "NSExceptionAllowsInsecureHTTPLoads": true,
+    "NSIncludesSubdomains": true
+   }
+  }
+ },
+ "DTPlatformVersion": "26.5",
+ "DTSDKName": "iphoneos26.5",
+ "DTXcode": "2650",
+ "DTXcodeBuild": "17F42",
+ "DTPlatformBuild": "23F73",
+ "DTSDKBuild": "23F73",
+ "BuildMachineOSBuild": "25E246"
+}
