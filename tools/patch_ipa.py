@@ -29,20 +29,30 @@ def macho_info(path):
 def add_load_dylib(path, dylib_name="@rpath/RedFlyMods.framework/RedFlyMods"):
     """Aggiunge LC_LOAD_DYLIB (0x0c) nel padding tra header e primo segmento."""
     d = bytearray(open(path, "rb").read())
-    ncmds = struct.unpack_from("<I", d, 16)[0]
-    # Sostituisce LC_UUID (0xb, 80 B) con LC_LOAD_DYLIB (48 B): nessun fileoff si sposta.
+    ncmds, sizeofcmds = struct.unpack_from("<II", d, 16)
+    # Append in coda ai load commands (padding prima della prima sezione):
+    # gli ordinali dylib esistenti NON si spostano (sostituire LC_UUID li
+    # shiftava di 1 -> ogni simbolo esterno legava al dylib precedente).
+    cmdsize = (24 + len(dylib_name.encode()) + 1 + 7) & ~7
+    pos = 32 + sizeofcmds
+    # Prima sezione di __TEXT: limite massimo per il nuovo comando.
+    first_section_off = None
     off = 32
     for _ in range(ncmds):
         cmd, size = struct.unpack_from("<II", d, off)
-        if cmd == 0xb and size >= 64:
-            struct.pack_into("<IIIIII", d, off, 0x0c, size, 24, 0, 0, 0)
-            d[off + 24:off + 24 + len(dylib_name)] = dylib_name.encode()
-            for i in range(off + 24 + len(dylib_name), off + size):
-                d[i] = 0
-            open(path, "wb").write(d)
-            return
+        if cmd == 0x19 and d[off + 8:off + 24].split(b"\x00")[0] == b"__TEXT":
+            nsects = struct.unpack_from("<I", d, off + 64)[0]
+            first_section_off = struct.unpack_from("<I", d, off + 72 + 48)[0]  # section_64.offset
+            break
         off += size
-    raise AssertionError("LC_UUID non trovato")
+    assert first_section_off is not None and pos + cmdsize <= first_section_off, "nessun padding per LC_LOAD_DYLIB"
+    struct.pack_into("<IIIIII", d, pos, 0x0c, cmdsize, 24, 0, 0, 0)
+    d[pos + 24:pos + 24 + len(dylib_name)] = dylib_name.encode()
+    for i in range(pos + 24 + len(dylib_name), pos + cmdsize):
+        d[i] = 0
+    struct.pack_into("<I", d, 16, ncmds + 1)
+    struct.pack_into("<I", d, 20, sizeofcmds + cmdsize)
+    open(path, "wb").write(d)
 
 def main():
     ipa, fw, out = sys.argv[1:4]
