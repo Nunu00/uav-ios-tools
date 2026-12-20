@@ -17,9 +17,17 @@ jobs:
             -framework Foundation -framework UIKit -framework ImageIO -framework CoreGraphics -framework MobileCoreServices \
             RedFlyMods/RedFlyMods.m tests/RedFlyTests.m -o build/run_tests_sim
           python3 -c "
-          import os, subprocess, sys
-          env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0', UBSAN_OPTIONS='print_stacktrace=1')
-          sys.exit(subprocess.run(['xcrun','--sdk','iphonesimulator','./build/run_tests_sim'], timeout=30, env=env).returncode)
+          import json, os, subprocess, sys
+          types = json.loads(subprocess.check_output(['xcrun','simctl','list','-j','devicetypes']))['devicetypes']
+          devtype = next(t['identifier'] for t in types if 'iPhone' in t['name'])
+          udid = subprocess.check_output(['xcrun','simctl','create','RedFlyTest',devtype]).decode().strip()
+          try:
+              subprocess.run(['xcrun','simctl','boot',udid], capture_output=True)
+              subprocess.run(['xcrun','simctl','bootstatus',udid,'-b'], capture_output=True, timeout=120)
+              env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0', UBSAN_OPTIONS='print_stacktrace=1')
+              sys.exit(subprocess.run(['xcrun','simctl','spawn',udid,os.path.abspath('./build/run_tests_sim')], timeout=30, env=env).returncode)
+          finally:
+              subprocess.run(['xcrun','simctl','shutdown',udid], capture_output=True)
           "
   build:
     needs: test
