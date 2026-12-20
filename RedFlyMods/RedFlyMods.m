@@ -85,7 +85,8 @@ static NSString *const kStockKey = @"stock_wallpapers";
     id value = ((id (*)(id, SEL, BOOL, BOOL, BOOL, BOOL))objc_msgSend)(valCls,
         @selector(valueWithFrontLEDsOn:statusIndicatorOn:rearLEDsOn:navigationEnabled:), on, status, on, nav);
     __block BOOL done = NO, ok = NO;
-    NSLog(@"[RFLed] setValue mgr=%p valCls=%p key=%p value=%p isa(value)=%p", (void *)mgr, (void *)valCls, (void *)key, (void *)value, *(void **)((char *)value));
+    NSLog(@"[RFLed] setValue mgr=%p isa(mgr)=%p valCls=%p key=%p isa(key)=%p value=%p isa(value)=%p",
+          (void *)mgr, *(void **)((char *)mgr), (void *)valCls, (void *)key, *(void **)((char *)key), (void *)value, *(void **)((char *)value));
     ((void (*)(id, SEL, id, id, void (^)(BOOL)))objc_msgSend)(mgr,
         @selector(setValue:forKey:callback:), value, key, ^(BOOL success) { done = YES; ok = success; });
     for (NSUInteger i = 0; i < 100 && !done; i++) {
