@@ -1,5 +1,6 @@
 #import "RedFlyMods.h"
 #import <objc/runtime.h>
+#import <objc/message.h>
 #import <ImageIO/ImageIO.h>
 #import <MobileCoreServices/MobileCoreServices.h>
 
