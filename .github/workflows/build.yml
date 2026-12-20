@@ -12,7 +12,7 @@ jobs:
       - name: Download IPA base (hash-verificato)
         run: |
           pip install -q gdown
-          gdown --fuzzy "https://drive.google.com/file/d/1wWrkqU6vKrKlGSjCrWw27NMAt03OEKAk/view?usp=sharing" -O base.ipa
+          gdown "1wWrkqU6vKrKlGSjCrWw27NMAt03OEKAk" -O base.ipa
           ls -lh base.ipa
           echo "2B4F9781C574DCCD6371755E6D34DF05BCA257FC8625D034A22D1184D09F2DCD  base.ipa" | shasum -a 256 -c -
       - name: Compila RedFlyMods.framework (arm64)
