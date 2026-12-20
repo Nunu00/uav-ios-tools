@@ -18,10 +18,8 @@ jobs:
             RedFlyMods/RedFlyMods.m tests/RedFlyTests.m -o build/run_tests_sim
           python3 -c "
           import os, subprocess, sys
-          sdk = subprocess.check_output(['xcrun','--sdk','iphonesimulator','--show-sdk-path']).decode().strip()
-          env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0', UBSAN_OPTIONS='print_stacktrace=1',
-                     DYLD_ROOT_PATH=sdk, DYLD_LIBRARY_PATH=sdk + '/usr/lib')
-          sys.exit(subprocess.run(['./build/run_tests_sim'], timeout=30, env=env).returncode)
+          env = dict(os.environ, ASAN_OPTIONS='detect_leaks=0', UBSAN_OPTIONS='print_stacktrace=1')
+          sys.exit(subprocess.run(['xcrun','--sdk','iphonesimulator','./build/run_tests_sim'], timeout=30, env=env).returncode)
           "
   build:
     needs: test
