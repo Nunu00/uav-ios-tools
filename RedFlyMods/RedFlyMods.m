@@ -63,19 +63,21 @@ static NSString *const kStockKey = @"stock_wallpapers";
 //   ivars _frontLEDsOn/_statusIndicatorOn/_rearLEDsOn/_navigationEnabled (B)
 // - UAVKeyManager +getValueSyncForKey:, +setValue:forKey:callback: (B40@0:8@16@24@?32)
 + (id)ledKey {
-    Class fc = NSClassFromString(@"UAVFlightControllerKey");
-    if (!fc) return nil;
+    Class fc = objc_getClass("UAVFlightControllerKey");
+    if (!fc || ![fc respondsToSelector:@selector(keyWithKey:)]) return nil;
     return ((id (*)(id, SEL, id))objc_msgSend)(fc, @selector(keyWithKey:), @"LEDsSettings");
 }
 + (id)readLEDs {
     id key = [self ledKey];
-    if (!key) return nil;
-    return ((id (*)(id, SEL, id))objc_msgSend)(NSClassFromString(@"UAVKeyManager"), @selector(getValueSyncForKey:), key);
+    Class mgr = objc_getClass("UAVKeyManager");
+    if (!key || !mgr || ![mgr respondsToSelector:@selector(getValueSyncForKey:)]) return nil;
+    return ((id (*)(id, SEL, id))objc_msgSend)(mgr, @selector(getValueSyncForKey:), key);
 }
 + (BOOL)writeLEDs:(BOOL)on {
     id key = [self ledKey];
-    Class valCls = NSClassFromString(@"UAVLEDsSettings");
-    if (!key || !valCls) return NO;
+    Class valCls = objc_getClass("UAVLEDsSettings");
+    Class mgr = objc_getClass("UAVKeyManager");
+    if (!key || !valCls || !mgr || ![mgr respondsToSelector:@selector(setValue:forKey:callback:)]) return NO;
     id cur = [self readLEDs];
     BOOL status = YES, nav = YES;
     if ([cur respondsToSelector:@selector(statusIndicatorOn)]) status = ((BOOL (*)(id, SEL))objc_msgSend)(cur, @selector(statusIndicatorOn));
@@ -83,7 +85,7 @@ static NSString *const kStockKey = @"stock_wallpapers";
     id value = ((id (*)(id, SEL, BOOL, BOOL, BOOL, BOOL))objc_msgSend)(valCls,
         @selector(valueWithFrontLEDsOn:statusIndicatorOn:rearLEDsOn:navigationEnabled:), on, status, on, nav);
     __block BOOL done = NO, ok = NO;
-    ((void (*)(id, SEL, id, id, void (^)(BOOL)))objc_msgSend)(NSClassFromString(@"UAVKeyManager"),
+    ((void (*)(id, SEL, id, id, void (^)(BOOL)))objc_msgSend)(mgr,
         @selector(setValue:forKey:callback:), value, key, ^(BOOL success) { done = YES; ok = success; });
     for (NSUInteger i = 0; i < 100 && !done; i++) {
         [[NSRunLoop mainRunLoop] runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];

@@ -15,14 +15,15 @@ static int gFailReads = 2; // readLEDs -> nil per i primi N poll (drone non conn
 static int gReadCalls = 0;
 static NSMutableArray<NSNumber *> *gWrites;
 
-@interface UAVLEDsSettings : NSObject
+@interface UAVLEDsSettings : NSObject { BOOL _frontLEDsOn; }
 @end
 @interface UAVFlightControllerKey : NSObject
 @end
 @interface UAVKeyManager : NSObject
 @end
 
-@implementation UAVLEDsSettings { BOOL _frontLEDsOn; }
+@implementation UAVLEDsSettings
+- (instancetype)init { self = [super init]; if (self) _frontLEDsOn = NO; return self; }
 + (id)valueWithFrontLEDsOn:(BOOL)f statusIndicatorOn:(BOOL)s rearLEDsOn:(BOOL)r navigationEnabled:(BOOL)n {
     UAVLEDsSettings *v = [[self alloc] init];
     v->_frontLEDsOn = f;
@@ -99,6 +100,9 @@ int main(int argc, const char *argv[]) {
         exit(1);
     });
 
+    NSLog(@"[test] classi stub: UAVKeyManager=%p UAVLEDsSettings=%p UAVFlightControllerKey=%p",
+          (void *)objc_getClass("UAVKeyManager"), (void *)objc_getClass("UAVLEDsSettings"),
+          (void *)objc_getClass("UAVFlightControllerKey"));
     dispatch_main(); // pompa la main queue: esegue gli dispatch_after del constructor
     return 1;
 }
