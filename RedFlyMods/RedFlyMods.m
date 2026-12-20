@@ -105,7 +105,11 @@ __attribute__((constructor)) static void RFInstallHooks(void) {
     });
     // DEBUG pilota AircraftLed (rimuovere in Fase 4): attende connessione (poll readLEDs ogni 1s),
     // poi OFF una volta, 5s dopo ON una volta.
-    void (^waitConnected)(void);
+    // __block OBBLIGATORIO: un block cattura le variabili locali per VALORE al momento
+    // della creazione; senza __block la copia interna di waitConnected resterebbe NULL
+    // (valore iniziale) e il dispatch_after ricorsivo passerebbe un block NULL
+    // (EXC_BREAKPOINT, "NULL was passed where a block should have been", iOS 27).
+    __block void (^waitConnected)(void);
     waitConnected = ^{
         id cur = [RFLed readLEDs];
         if (!cur || ![cur respondsToSelector:@selector(frontLEDsOn)]) {
