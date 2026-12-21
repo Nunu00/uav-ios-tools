@@ -124,11 +124,12 @@ __attribute__((constructor)) void RFInstallHooks(void) {
 
 // DEBUG device (rimuovere in Fase 4): overlay a schermo, senza bisogno di console.
 static UILabel *gDebugLabel = nil;
-static BOOL gDebugTried = NO;
 static void RFDebug(NSString *msg) {
     NSLog(@"[RedFly] %@", msg);
-    if (gDebugLabel || gDebugTried) { if (gDebugLabel) gDebugLabel.text = msg; return; }
-    gDebugTried = YES;
+    // DJI Fly sostituisce la window al collegamento: se la label e' stata
+    // rimossa dalla gerarchia (superview/window nil), la ricreo sulla
+    // window chiave corrente invece di fidarsi della cache.
+    if (gDebugLabel && gDebugLabel.superview && gDebugLabel.window) { gDebugLabel.text = msg; return; }
     UIWindow *win = nil;
     for (UIWindow *w in [UIApplication sharedApplication].windows) if (w.isKeyWindow) { win = w; break; }
     if (!win && [UIApplication sharedApplication].windows.count) win = [UIApplication sharedApplication].windows.firstObject;
@@ -173,7 +174,7 @@ static void RFWaitConnected(void) {
     RFDebug([NSString stringWithFormat:@"writeLEDs:NO -> %d (verifico...)", [RFLed writeLEDs:NO]]);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         id after = [RFLed readLEDs];
-        BOOL verified = after && [after respondsToSelector:@selector(frontLEDsOn)] && ![(BOOL)[after frontLEDsOn]];
+        BOOL verified = after && [after respondsToSelector:@selector(frontLEDsOn)] && !((BOOL)[after frontLEDsOn]);
         RFDebug([NSString stringWithFormat:@"verify front=%@ verified=%d", after ? @((BOOL)[after frontLEDsOn]) : @"nil", verified]);
         if (!verified) { RFWaitConnected(); return; }
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
