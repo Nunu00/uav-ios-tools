@@ -124,20 +124,21 @@ __attribute__((constructor)) void RFInstallHooks(void) {
 
 // DEBUG device (rimuovere in Fase 4): overlay a schermo, senza bisogno di console.
 static UILabel *gDebugLabel = nil;
+static BOOL gDebugTried = NO;
 static void RFDebug(NSString *msg) {
     NSLog(@"[RedFly] %@", msg);
-    if (!gDebugLabel) {
-        UIWindow *win = nil;
-        for (UIWindow *w in [UIApplication sharedApplication].windows) if (w.isKeyWindow) { win = w; break; }
-        if (!win && [UIApplication sharedApplication].windows.count) win = [UIApplication sharedApplication].windows.firstObject;
-        if (!win) return;
-        gDebugLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 80, 340, 110)];
-        gDebugLabel.numberOfLines = 0;
-        gDebugLabel.font = [UIFont monospacedSystemFontOfSize:13 weight:UIFontWeightBold];
-        gDebugLabel.textColor = [UIColor yellowColor];
-        gDebugLabel.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.65];
-        [win addSubview:gDebugLabel];
-    }
+    if (gDebugLabel || gDebugTried) { if (gDebugLabel) gDebugLabel.text = msg; return; }
+    gDebugTried = YES;
+    UIWindow *win = nil;
+    for (UIWindow *w in [UIApplication sharedApplication].windows) if (w.isKeyWindow) { win = w; break; }
+    if (!win && [UIApplication sharedApplication].windows.count) win = [UIApplication sharedApplication].windows.firstObject;
+    if (!win) return;
+    gDebugLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 80, 340, 110)];
+    gDebugLabel.numberOfLines = 0;
+    gDebugLabel.font = [UIFont monospacedSystemFontOfSize:13 weight:UIFontWeightBold];
+    gDebugLabel.textColor = [UIColor yellowColor];
+    gDebugLabel.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.65];
+    [win addSubview:gDebugLabel];
     gDebugLabel.text = msg;
 }
 
@@ -168,6 +169,7 @@ static void RFWaitConnected(void) {
     }
     RFDebug([NSString stringWithFormat:@"writeLEDs:NO -> %d", [RFLed writeLEDs:NO]]);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        fprintf(stderr, "[RedFly] blocco +5s entrato\n"); fflush(stderr);
         RFDebug([NSString stringWithFormat:@"writeLEDs:YES -> %d", [RFLed writeLEDs:YES]]);
     });
 }
