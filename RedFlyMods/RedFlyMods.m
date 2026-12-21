@@ -167,10 +167,19 @@ static void RFWaitConnected(void) {
         });
         return;
     }
-    RFDebug([NSString stringWithFormat:@"writeLEDs:NO -> %d", [RFLed writeLEDs:NO]]);
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        fprintf(stderr, "[RedFly] blocco +5s entrato\n"); fflush(stderr);
-        RFDebug([NSString stringWithFormat:@"writeLEDs:YES -> %d", [RFLed writeLEDs:YES]]);
+    // getValueSyncForKey: restituisce il default front=1 anche senza drone:
+    // la write va a vuoto. Verifica rileggendo: solo se front diventa 0
+    // la write e' stata davvero applicata; altrimenti riparte il poll.
+    RFDebug([NSString stringWithFormat:@"writeLEDs:NO -> %d (verifico...)", [RFLed writeLEDs:NO]]);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        id after = [RFLed readLEDs];
+        BOOL verified = after && [after respondsToSelector:@selector(frontLEDsOn)] && ![(BOOL)[after frontLEDsOn]];
+        RFDebug([NSString stringWithFormat:@"verify front=%@ verified=%d", after ? @((BOOL)[after frontLEDsOn]) : @"nil", verified]);
+        if (!verified) { RFWaitConnected(); return; }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            fprintf(stderr, "[RedFly] blocco +5s entrato\n"); fflush(stderr);
+            RFDebug([NSString stringWithFormat:@"writeLEDs:YES -> %d", [RFLed writeLEDs:YES]]);
+        });
     });
 }
 
